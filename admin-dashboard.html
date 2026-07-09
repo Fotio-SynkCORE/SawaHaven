@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard | Sawa Haven</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<header class="dashboard-header">
+
+<div>
+
+<h2>
+
+👨‍💼 Sawa Haven Admin Dashboard
+
+</h2>
+
+<p>
+
+Welcome,
+
+<span id="adminName"></span>
+
+</p>
+
+</div>
+
+<button
+
+id="logoutBtn"
+
+class="btn-secondary">
+
+Logout
+
+</button>
+
+</header>
+
+<!-- STATISTICS -->
+
+<section class="dashboard-stats">
+
+<div class="stat-card">
+
+<h3 id="totalCounselors">
+
+0
+
+</h3>
+
+<p>
+
+Counselors
+
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="pendingCounselors">
+
+0
+
+</h3>
+
+<p>
+
+Pending Approval
+
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="totalSurvivors">
+
+0
+
+</h3>
+
+<p>
+
+Survivors
+
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="totalAppointments">
+
+0
+
+</h3>
+
+<p>
+
+Appointments
+
+</p>
+
+</div>
+
+</section>
+
+<!-- TABS -->
+
+<div class="nav-tabs">
+
+<button
+
+class="nav-tab active"
+
+data-tab="applications">
+
+📄 Applications
+
+</button>
+
+<button
+
+class="nav-tab"
+
+data-tab="counselors">
+
+👩‍⚕️ Counselors
+
+</button>
+
+<button
+
+class="nav-tab"
+
+data-tab="survivors">
+
+👥 Survivors
+
+</button>
+
+<button
+
+class="nav-tab"
+
+data-tab="appointments">
+
+📅 Appointments
+
+</button>
+
+</div>
+
+<!-- APPLICATIONS -->
+
+<section
+
+id="applicationsTab"
+
+class="admin-section">
+
+<h2>
+
+Pending Counselor Applications
+
+</h2>
+
+<div
+
+id="applicationList">
+
+</div>
+
+</section>
+
+<!-- COUNSELORS -->
+
+<section
+
+id="counselorsTab"
+
+class="admin-section hidden">
+
+<h2>
+
+Approved Counselors
+
+</h2>
+
+<div
+
+id="counselorList">
+
+</div>
+
+</section>
+
+<!-- SURVIVORS -->
+
+<section
+
+id="survivorsTab"
+
+class="admin-section hidden">
+
+<h2>
+
+Registered Survivors
+
+</h2>
+
+<div
+
+id="survivorList">
+
+</div>
+
+</section>
+
+<!-- APPOINTMENTS -->
+
+<section
+
+id="appointmentsTab"
+
+class="admin-section hidden">
+
+<h2>
+
+Appointments
+
+</h2>
+
+<div
+
+id="appointmentList">
+
+</div>
+
+</section>
+
+<button
+
+id="globalPanicBtn"
+
+class="panic-shield">
+
+🛡️
+
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+      
+      if (sessionStorage.getItem("sawa_role") !== "admin") {
+        
+        alert("Please login as admin.");
+        
+        window.location.href = "admin-login.html";
+        
+        return;
+        
+      }
+      
+      document.getElementById("adminName").textContent =
+        sessionStorage.getItem("sawa_admin_name");
+      
+      const tabs = document.querySelectorAll(".nav-tab");
+      
+      tabs.forEach(function(tab) {
+        
+        tab.addEventListener("click", function() {
+          
+          tabs.forEach(function(t) {
+            
+            t.classList.remove("active");
+            
+          });
+          
+          tab.classList.add("active");
+          
+          document.querySelectorAll(".admin-section").forEach(function(sec) {
+            
+            sec.classList.add("hidden");
+            
+          });
+          
+          document.getElementById(tab.dataset.tab + "Tab").classList.remove("hidden");
+          
+        });
+        
+      });
+      
+      loadDashboard();
+      
+      function loadDashboard() {
+        
+        loadApplications();
+        
+        loadCounselors();
+        
+        loadSurvivors();
+        
+        loadAppointments();
+        
+      }
+      
+      function loadApplications() {
+        
+        const container = document.getElementById("applicationList");
+        
+        container.innerHTML = "";
+        
+        let counselors = JSON.parse(localStorage.getItem("sawa_counselors") || "[]");
+        
+        let pending = counselors.filter(c => !c.approved);
+        
+        document.getElementById("pendingCounselors").textContent = pending.length;
+        
+        document.getElementById("totalCounselors").textContent = counselors.filter(c => c.approved).length;
+        
+        if (pending.length === 0) {
+          
+          container.innerHTML = "<p class='empty-state'>No pending applications.</p>";
+          
+          return;
+          
+        }
+        
+        pending.forEach(function(c, index) {
+          
+          let card = document.createElement("div");
+          
+          card.className = "admin-card";
+          
+          card.innerHTML =
+            
+            "<h3>" + c.name + "</h3>" +
+            
+            "<p><strong>Email:</strong> " + c.email + "</p>" +
+            
+            "<p><strong>Profession:</strong> " + c.profession + "</p>" +
+            
+            "<p><strong>Languages:</strong> " + c.languages.join(", ") + "</p>" +
+            
+            "<button class='btn-primary approveBtn'>Approve</button> " +
+            
+            "<button class='btn-secondary rejectBtn'>Reject</button>";
+          
+          container.appendChild(card);
+          
+        });
+      }function loadCounselors(){
+
+const container=document.getElementById("counselorList");
+
+container.innerHTML="";
+
+let counselors=JSON.parse(localStorage.getItem("sawa_counselors")||"[]");
+
+let approved=counselors.filter(c=>c.approved);
+
+if(approved.length===0){
+
+container.innerHTML="<p class='empty-state'>No approved counselors.</p>";
+
+return;
+
+}
+
+approved.forEach(function(c){
+
+container.innerHTML+=
+
+"<div class='admin-card'>"+
+
+"<h3>"+c.name+"</h3>"+
+
+"<p><strong>Email:</strong> "+c.email+"</p>"+
+
+"<p><strong>Languages:</strong> "+c.languages.join(", ")+"</p>"+
+
+"<p><strong>Profession:</strong> "+c.profession+"</p>"+
+
+"</div>";
+
+});
+
+}
+
+function loadSurvivors(){
+
+const container=document.getElementById("survivorList");
+
+container.innerHTML="";
+
+let survivors=JSON.parse(localStorage.getItem("sawa_survivors")||"[]");
+
+document.getElementById("totalSurvivors").textContent=survivors.length;
+
+if(survivors.length===0){
+
+container.innerHTML="<p class='empty-state'>No registered survivors.</p>";
+
+return;
+
+}
+
+survivors.forEach(function(s){
+
+container.innerHTML+=
+
+"<div class='admin-card'>"+
+
+"<h3>"+s.nickname+"</h3>"+
+
+"<p><strong>Language:</strong> "+s.language+"</p>"+
+
+"</div>";
+
+});
+
+}
+
+function loadAppointments(){
+
+const container=document.getElementById("appointmentList");
+
+container.innerHTML="";
+
+let appointments=JSON.parse(localStorage.getItem("sawa_appointments")||"[]");
+
+document.getElementById("totalAppointments").textContent=appointments.length;
+
+if(appointments.length===0){
+
+container.innerHTML="<p class='empty-state'>No appointments booked.</p>";
+
+return;
+
+}
+
+appointments.forEach(function(a){
+
+container.innerHTML+=
+
+"<div class='admin-card'>"+
+
+"<h3>"+a.survivorName+"</h3>"+
+
+"<p><strong>Counselor:</strong> "+a.counselorName+"</p>"+
+
+"<p><strong>Date:</strong> "+a.date+"</p>"+
+
+"<p><strong>Time:</strong> "+a.time+"</p>"+
+
+"<p><strong>Status:</strong> "+(a.status||"Pending")+"</p>"+
+
+"</div>";
+
+});
+
+}
+
+document.addEventListener("click",function(e){
+
+if(e.target.classList.contains("approveBtn")){
+
+let name=e.target.parentElement.querySelector("h3").textContent;
+
+let counselors=JSON.parse(localStorage.getItem("sawa_counselors")||"[]");
+
+counselors.forEach(function(c){
+
+if(c.name===name){
+
+c.approved=true;
+
+}
+
+});
+
+localStorage.setItem("sawa_counselors",JSON.stringify(counselors));
+
+loadDashboard();
+
+}
+
+if(e.target.classList.contains("rejectBtn")){
+
+let name=e.target.parentElement.querySelector("h3").textContent;
+
+let counselors=JSON.parse(localStorage.getItem("sawa_counselors")||"[]");
+
+counselors=counselors.filter(c=>c.name!==name);
+
+localStorage.setItem("sawa_counselors",JSON.stringify(counselors));
+
+loadDashboard();
+
+}
+
+});
+
+document.getElementById("logoutBtn").addEventListener("click",function(){
+
+sessionStorage.clear();
+
+window.location.href="admin-login.html";
+
+});
+
+document.getElementById("globalPanicBtn").addEventListener("click",function(){
+
+window.location.replace("https://www.google.com");
+
+});
+
+});
+</script>
+
+</body>
+
+</html>

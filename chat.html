@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawa Haven - Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="panicBtn" class="panic-button">🚨 PANIC - EXIT NOW</button>
+    
+    <div class="chat-container">
+        <header class="chat-header">
+            <button id="backBtn">← Back</button>
+            <div>
+                <h2 id="counselorName">Loading...</h2>
+                <p id="counselorStatus" class="small">Connecting...</p>
+            </div>
+        </header>
+
+        <div id="messagesContainer" class="messages">
+            <div class="system-msg">Messages are end-to-end encrypted. No logs kept.</div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="messageInput" placeholder="Type anonymously..." />
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script src="firebase-config.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

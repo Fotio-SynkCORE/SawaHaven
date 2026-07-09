@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Support | Sawa Haven</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="emergency-container">
+
+    <!-- Header -->
+
+    <header class="emergency-header">
+
+        <div>
+
+            <h2>🚨 Emergency Support</h2>
+
+            <p>
+                If you are in immediate danger, seek help from local emergency services immediately.
+            </p>
+
+        </div>
+
+        <button class="btn-secondary" onclick="goDashboard()">
+            ← Dashboard
+        </button>
+
+    </header>
+
+    <!-- Emergency Alert -->
+
+    <section class="emergency-alert">
+
+        <h2>You Are Not Alone ❤️</h2>
+
+        <p>
+
+            If you're feeling overwhelmed, remember that help is available.
+            Reach out to a trusted person, counselor, family member or emergency service.
+
+        </p>
+
+    </section>
+
+    <!-- Emergency Cards -->
+
+    <div class="emergency-grid">
+
+        <div class="emergency-card">
+
+            <h3>📞 Emergency Contacts</h3>
+
+            <p>Police</p>
+            <p>Hospital</p>
+            <p>Trusted Family Member</p>
+            <p>Assigned Counselor</p>
+
+        </div>
+
+        <div class="emergency-card">
+
+            <h3>🧘 Grounding Exercise</h3>
+
+            <p>
+
+                Take a slow deep breath.
+
+                <br><br>
+
+                Name:
+
+                <br>
+
+                • 5 things you can see
+
+                <br>
+
+                • 4 things you can touch
+
+                <br>
+
+                • 3 things you can hear
+
+                <br>
+
+                • 2 things you can smell
+
+                <br>
+
+                • 1 thing you can taste
+
+            </p>
+
+        </div>
+
+        <div class="emergency-card">
+
+            <h3>💙 Quick Coping Tips</h3>
+
+            <ul>
+
+                <li>Drink water.</li>
+
+                <li>Move to a safe place.</li>
+
+                <li>Call someone you trust.</li>
+
+                <li>Take slow deep breaths.</li>
+
+                <li>Contact your counselor.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="emergency-card">
+
+            <h3>📍 Find Help</h3>
+
+            <p>
+
+                Nearby hospitals and mental health services will appear here in future updates.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="emergency-buttons">
+
+        <button
+        class="btn-primary"
+        onclick="callEmergency()">
+
+        Call Emergency
+
+        </button>
+
+        <button
+        class="btn-secondary"
+        onclick="quickExit()">
+
+        🛡️ Quick Exit
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+// Return to Dashboard
+
+function goDashboard() {
+  
+  window.location.href = "dashboard.html";
+  
+}
+
+
+// Quick Exit
+
+function quickExit() {
+  
+  if (confirm("Leave Sawa Haven immediately?")) {
+    
+    window.location.replace("https://www.google.com");
+    
+  }
+  
+}
+
+
+// Emergency Call
+
+function callEmergency() {
+  
+  alert(
+    "Emergency contacts will be connected in a future update.\n\nIf you are in immediate danger, please contact your local emergency services immediately."
+  );
+  
+}
+
+
+// Welcome Message
+
+window.onload = function() {
+  
+  console.log("Emergency Support Page Loaded.");
+  
+};

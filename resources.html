@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Resources | Sawa Haven</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="resources-container">
+
+    <!-- Header -->
+
+    <header class="resources-header">
+
+        <div>
+            <h2>📚 Mental Health Resources</h2>
+            <p>Helpful guides and self-care resources to support your well-being.</p>
+        </div>
+
+        <button class="btn-secondary" onclick="goDashboard()">
+            ← Dashboard
+        </button>
+
+    </header>
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search resources...">
+
+    </div>
+
+    <!-- Resources -->
+
+    <div class="resources-grid">
+
+        <div class="resource-card">
+            <h3>🌱 Self-Care</h3>
+
+            <p>
+                Taking care of yourself improves your emotional,
+                physical and mental health.
+            </p>
+
+            <ul>
+                <li>Sleep at least 7–8 hours.</li>
+                <li>Drink enough water.</li>
+                <li>Exercise regularly.</li>
+                <li>Take short breaks during work.</li>
+            </ul>
+
+        </div>
+
+        <div class="resource-card">
+
+            <h3>😌 Managing Stress</h3>
+
+            <p>
+                Stress is normal but should be managed early.
+            </p>
+
+            <ul>
+
+                <li>Practice deep breathing.</li>
+
+                <li>Talk to someone you trust.</li>
+
+                <li>Avoid overthinking.</li>
+
+                <li>Spend time outdoors.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="resource-card">
+
+            <h3>💙 Anxiety Support</h3>
+
+            <p>
+
+                Anxiety affects many people. Remember that you are not alone.
+
+            </p>
+
+            <ul>
+
+                <li>Focus on your breathing.</li>
+
+                <li>Reduce caffeine.</li>
+
+                <li>Write your thoughts in a journal.</li>
+
+                <li>Reach out for professional help.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="resource-card">
+
+            <h3>😴 Better Sleep</h3>
+
+            <p>
+
+                Good sleep helps improve mental health.
+
+            </p>
+
+            <ul>
+
+                <li>Avoid screens before bedtime.</li>
+
+                <li>Keep a regular sleep schedule.</li>
+
+                <li>Reduce caffeine at night.</li>
+
+                <li>Create a relaxing bedtime routine.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="resource-card">
+
+            <h3>💪 Motivation</h3>
+
+            <p>
+
+                Every day is another opportunity to heal and grow.
+
+            </p>
+
+            <blockquote>
+
+                "Healing doesn't mean the damage never existed. It means the damage no longer controls your life."
+
+            </blockquote>
+
+        </div>
+
+        <div class="resource-card">
+
+            <h3>📞 Need Help?</h3>
+
+            <p>
+
+                If your emotions become overwhelming, speak to a trusted counselor immediately.
+
+            </p>
+
+            <button class="btn-primary" onclick="openEmergency()">
+
+                Emergency Support
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+// Return to Dashboard
+
+function goDashboard() {
+  
+  window.location.href = "dashboard.html";
+  
+}
+
+
+// Open Emergency Support Page
+
+function openEmergency() {
+  
+  window.location.href = "emergency.html";
+  
+}
+
+
+// Resource Search
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function() {
+  
+  const filter = searchInput.value.toLowerCase();
+  
+  const cards = document.querySelectorAll(".resource-card");
+  
+  cards.forEach(function(card) {
+    
+    const text = card.textContent.toLowerCase();
+    
+    if (text.includes(filter)) {
+      
+      card.style.display = "block";
+      
+    } else {
+      
+      card.style.display = "none";
+      
+    }
+    
+  });
+  
+});
+
+
+// Welcome message
+
+window.onload = function() {
+  
+  console.log("Sawa Haven Resources Loaded Successfully.");
+  
+};

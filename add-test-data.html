@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Test Data</title>
+</head>
+<body>
+    <h1>Adding test counselors...</h1>
+    <p id="status">Working...</p>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        const counselors = [
+            {
+                name: "Dr. Amina N.",
+                languages: ["Kom", "Pidgin", "English"],
+                specialty: "Trauma & GBV Support",
+                isActive: true,
+                isOnline: true,
+                bio: "10 years supporting survivors in NW Region"
+            },
+            {
+                name: "Sister Marie",
+                languages: ["Ewondo", "French"],
+                specialty: "Grief & Family Counseling", 
+                isActive: true,
+                isOnline: true,
+                bio: "Trained in Yaoundé. Cultural healing practices"
+            },
+            {
+                name: "Bro John K.",
+                languages: ["Pidgin", "English"],
+                specialty: "Youth & Addiction Support",
+                isActive: true,
+                isOnline: false,
+                bio: "Peer counselor, understands street life"
+            }
+        ];
+
+        async function addData() {
+            const status = document.getElementById('status');
+            try {
+                for (const counselor of counselors) {
+                    await db.collection('counselors').add(counselor);
+                }
+                status.innerHTML = '✅ DONE! 3 counselors added. <br>Go back to user-dashboard.html and refresh.';
+            } catch (error) {
+                status.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+
+        addData();
+    </script>
+</body>
+</html>

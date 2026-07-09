@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sawa Haven</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Critical fix: Make sure nothing blocks clicks */
+        .auth-card button, .auth-card select, .auth-card input {
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        .hero-overlay {
+            pointer-events: none; /* This was the bug - overlay was blocking clicks */
+        }
+        .hero-overlay .logo {
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-auth-layout">
+        <div class="hero-side">
+            <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=800&q=80" alt="Black African woman using phone for support" class="hero-image">
+            <div class="hero-overlay">
+                <div class="logo">
+                    <div class="logo-text-only">
+                        <h2>Sawa<span>Haven</span></h2>
+                        <p>Safe Space</p>
+                    </div>
+                </div>
+                <h2>You're Not Alone</h2>
+                <p>Confidential, compassionate support for survivors of gender-based violence. 100% anonymous. Always here.</p>
+            </div>
+        </div>
+
+        <div class="auth-side">
+            <div class="auth-card">
+                <h3>Create Your Safe Session</h3>
+                <p class="subtitle">Choose a nickname. No real names needed.</p>
+                
+                <div>
+                    <select id="userLanguage">
+                        <option value="">Select Your Language</option>
+                        <option value="English">English</option>
+                        <option value="French">Français</option>
+                        <option value="Pidgin">Pidgin</option>
+                        <option value="Fulfulde">Fulfulde</option>
+                        <option value="Kom">Kom</option>
+                        <option value="Lamso">Lamso</option>
+                        <option value="Batcham">Batcham</option>
+                        <option value="Ewondo">Ewondo</option>
+                        <option value="Bassa">Bassa</option>
+                        <option value="Duala">Duala</option>
+                        <option value="Mankon">Mankon</option>
+                        <option value="Bafut">Bafut</option>
+                        <option value="Meta">Meta'</option>
+                    </select>
+                    
+                    <input type="text" id="nickname" placeholder="Choose a nickname">
+                    <input type="password" id="userPassword" placeholder="Create a password">
+                    
+                    <button type="button" class="btn-primary" onclick="loginNow()">Enter Safe Space</button>
+                </div>
+                
+                <div class="auth-links">
+                    <p><a href="index.html">← Back</a></p>
+                </div>
+
+                <div class="trust-note">
+                    🔐 We match you with counselors who speak your language.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="globalPanicBtn" class="panic-shield" title="Safe Exit" onclick="panicNow()">🛡️</button>
+
+    <script>
+        function loginNow() {
+            var language = document.getElementById('userLanguage').value;
+            var nickname = document.getElementById('nickname').value.trim();
+            var password = document.getElementById('userPassword').value;
+            
+            if (!language) {
+                alert('Please select your language');
+                return;
+            }
+            if (!nickname) {
+                alert('Please enter a nickname');
+                return;
+            }
+            if (password.length < 6) {
+                alert('Password must be 6+ characters');
+                return;
+            }
+
+            sessionStorage.setItem('sawa_nickname', nickname);
+            sessionStorage.setItem('sawa_language', language);
+            sessionStorage.setItem('sawa_role', 'survivor');
+            localStorage.setItem('sawa_lang_' + nickname, language);
+            
+            window.location.replace('dashboard.html');
+        }
+
+        function panicNow() {
+            window.location.replace('https://www.google.com');
+        }
+    </script>
+</body>
+</html>

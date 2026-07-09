@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login | Sawa Haven</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+<div class="auth-card">
+
+<div class="auth-logo">
+
+<h1>Sawa<span>Haven</span></h1>
+
+<p>Administrator Portal</p>
+
+</div>
+
+<h2>👨‍💼 Admin Login</h2>
+
+<p class="subtitle">
+
+Sign in to manage counselors, survivors and appointments.
+
+</p>
+
+<form id="adminLoginForm">
+
+<div class="form-group">
+
+<label>Email Address</label>
+
+<input
+type="email"
+id="adminEmail"
+placeholder="Enter admin email"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Password</label>
+
+<input
+type="password"
+id="adminPassword"
+placeholder="Enter password"
+required>
+
+</div>
+
+<button
+type="submit"
+class="btn-primary">
+
+Login
+
+</button>
+
+</form>
+
+<div class="info-box">
+
+🔒 Only authorized administrators can access this portal.
+
+</div>
+
+<p class="back-home">
+
+<a href="index.html">
+
+← Back to Home
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+<button
+id="globalPanicBtn"
+class="panic-shield"
+onclick="window.location.href='https://www.google.com'">
+
+🛡️
+
+</button>
+
+<script>
+document.getElementById("adminLoginForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+var email=document.getElementById("adminEmail").value.trim();
+
+var password=document.getElementById("adminPassword").value.trim();
+
+/* Create default admin account if it doesn't exist */
+
+if(!localStorage.getItem("sawa_admin")){
+
+localStorage.setItem("sawa_admin",JSON.stringify({
+
+email:"admin@sawahaven.org",
+
+password:"admin123",
+
+name:"System Administrator"
+
+}));
+
+}
+
+var admin=JSON.parse(localStorage.getItem("sawa_admin"));
+
+if(email===admin.email && password===admin.password){
+
+sessionStorage.setItem("sawa_role","admin");
+
+sessionStorage.setItem("sawa_admin_name",admin.name);
+
+alert("Welcome, Administrator!");
+
+window.location.href="admin-dashboard.html";
+
+}else{
+
+alert("Invalid admin email or password.");
+
+}
+
+});
+
+document.getElementById("globalPanicBtn").addEventListener("click",function(){
+
+window.location.replace("https://www.google.com");
+
+});
+
+</script>
+
+</body>
+
+</html>

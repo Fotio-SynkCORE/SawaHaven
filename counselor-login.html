@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counselor Login | Sawa Haven</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="hero-auth-layout">
+
+    <!-- Left Side -->
+
+    <div class="hero-side">
+
+        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80"
+        class="hero-image"
+        alt="Counselor">
+
+        <div class="hero-overlay">
+
+            <div class="logo">
+
+                <div class="logo-text-only">
+
+                    <h2>Sawa<span>Haven</span></h2>
+
+                    <p>Verified Counselor Portal</p>
+
+                </div>
+
+            </div>
+
+            <h2>Welcome Back</h2>
+
+            <p>
+
+                Secure login for verified counselors providing confidential,
+                trauma-informed support to survivors.
+
+            </p>
+
+            <div class="trust-badges">
+
+                <span>🛡 Verified Professionals</span>
+
+                <span>🔒 Secure Login</span>
+
+                <span>🌍 Multilingual Support</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="auth-side">
+
+        <div class="auth-card">
+
+            <h3>Counselor Sign In</h3>
+
+            <p class="subtitle">
+
+                Access your secure counseling dashboard.
+
+            </p>
+
+            <form id="counselorLoginForm">
+
+                <input
+                type="email"
+                id="counselorEmail"
+                placeholder="Professional Email"
+                required>
+
+                <input
+                type="password"
+                id="counselorPassword"
+                placeholder="Password"
+                minlength="6"
+                required>
+
+                <button
+                type="submit"
+                class="btn-primary">
+
+                    Sign In
+
+                </button>
+
+            </form>
+
+            <div class="trust-note">
+
+                🔒 Only verified counselors can access this portal.
+
+            </div>
+
+            <div class="auth-links">
+
+                <p>
+
+                    Don't have a verified account?
+
+                </p>
+
+                <p>
+
+                    <a href="counselor-register.html">
+
+                        Register as a Counselor
+
+                    </a>
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    <a href="index.html">
+
+                        ← Back to Home
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<button
+id="globalPanicBtn"
+class="panic-shield"
+title="Safe Exit">
+
+🛡️
+
+</button>
+
+<script>
+
+document.getElementById("globalPanicBtn").onclick=function(){
+
+window.location.replace("google.html");
+
+};
+
+document.getElementById("counselorLoginForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+var email=document.getElementById("counselorEmail").value.trim();
+
+var password=document.getElementById("counselorPassword").value;
+
+var counselors=JSON.parse(localStorage.getItem("sawa_counselors")||"[]");
+
+var counselor=counselors.find(function(c){
+
+return c.email.toLowerCase()===email.toLowerCase() && c.password===password;
+
+});
+
+if(!counselor){
+
+alert("Invalid email or password.");
+
+return;
+
+}
+
+if(counselor.approved!==true){
+
+alert("Your account is pending administrator approval.");
+
+return;
+
+}
+
+sessionStorage.setItem("sawa_role","counselor");
+
+sessionStorage.setItem("sawa_counselor_name",counselor.name);
+
+sessionStorage.setItem("sawa_counselor_email",counselor.email);
+
+sessionStorage.setItem(
+
+"sawa_counselor_languages",
+
+JSON.stringify(counselor.languages)
+
+);
+
+alert("Welcome back, "+counselor.name+"!");
+
+window.location.href="counselor-dashboard.html";
+
+});
+
+</script>
+
+</body>
+</html>

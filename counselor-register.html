@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Counselor Registration | Sawa Haven</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<body>
+
+<div class="hero-auth-layout">
+
+<div class="hero-side">
+
+<img
+src="https://images.unsplash.com/photo-1516302752625-fcc3c50ae61?w=900&q=80"
+class="hero-image"
+alt="Counselor">
+
+<div class="hero-overlay">
+
+<div class="logo">
+
+<div class="logo-text-only">
+
+<h2>Sawa<span>Haven</span></h2>
+
+<p>Verified Counselor Registration</p>
+
+</div>
+
+</div>
+
+<h2>Become a Verified Counselor</h2>
+
+<p>
+
+Join our trusted network of professionals supporting survivors of gender-based violence.
+
+Every application is reviewed before approval to help keep the community safe.
+
+</p>
+
+<div class="trust-badges">
+
+<span>🛡️ Identity Verification</span>
+
+<span>🎓 Professional Qualification</span>
+
+<span>🔒 Confidential Platform</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="auth-side">
+
+<div class="auth-card">
+
+<h3>Counselor Registration</h3>
+
+<p class="subtitle">
+
+Complete the form below for verification.
+
+</p>
+
+<form id="counselorForm">
+
+<h4>Personal Information</h4>
+
+<input
+type="text"
+id="fullName"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Professional Email"
+required>
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number"
+required>
+
+<input
+type="text"
+id="country"
+placeholder="Country"
+required>
+
+<input
+type="text"
+id="city"
+placeholder="City"
+required>
+
+<br><br>
+
+<h4>Professional Information</h4>
+
+<input
+type="text"
+id="profession"
+placeholder="Profession (Psychologist, Social Worker...)"
+required>
+
+<input
+type="text"
+id="qualification"
+placeholder="Highest Qualification"
+required>
+
+<input
+type="text"
+id="license"
+placeholder="License / Registration Number"
+required>
+
+<input
+type="text"
+id="organization"
+placeholder="Hospital / NGO / Organization">
+
+<input
+type="number"
+id="experience"
+placeholder="Years of Experience">
+<br><br>
+
+<h4>Languages Spoken</h4>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox" name="language" value="English"> English</label>
+
+<label><input type="checkbox" name="language" value="Français"> Français</label>
+
+<label><input type="checkbox" name="language" value="Pidgin"> Pidgin</label>
+
+<label><input type="checkbox" name="language" value="Fulfulde"> Fulfulde</label>
+
+<label><input type="checkbox" name="language" value="Kom"> Kom</label>
+
+<label><input type="checkbox" name="language" value="Lamso"> Lamso</label>
+
+<label><input type="checkbox" name="language" value="Meta"> Meta'</label>
+
+<label><input type="checkbox" name="language" value="Duala"> Duala</label>
+
+<label><input type="checkbox" name="language" value="Bassa"> Bassa</label>
+
+<label><input type="checkbox" name="language" value="Ewondo"> Ewondo</label>
+
+</div>
+
+<br><br>
+
+<h4>Areas of Specialization</h4>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox" name="specialization" value="Domestic Violence"> Domestic Violence</label>
+
+<label><input type="checkbox" name="specialization" value="Sexual Violence"> Sexual Violence</label>
+
+<label><input type="checkbox" name="specialization" value="Trauma Recovery"> Trauma Recovery</label>
+
+<label><input type="checkbox" name="specialization" value="PTSD"> PTSD</label>
+
+<label><input type="checkbox" name="specialization" value="Child Protection"> Child Protection</label>
+
+<label><input type="checkbox" name="specialization" value="Family Counseling"> Family Counseling</label>
+
+<label><input type="checkbox" name="specialization" value="Crisis Intervention"> Crisis Intervention</label>
+
+<label><input type="checkbox" name="specialization" value="Mental Health"> Mental Health</label>
+
+</div>
+
+<br><br>
+
+<h4>Create Password</h4>
+
+<input
+type="password"
+id="password"
+placeholder="Create Password"
+required>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+
+<br><br>
+
+<h4>Supporting Documents</h4>
+
+<label>Professional ID</label>
+
+<input type="file">
+
+<label>Degree / Certificate</label>
+
+<input type="file">
+
+<label>Practice License (Optional)</label>
+
+<input type="file">
+
+<label>Curriculum Vitae (CV)</label>
+
+<input type="file">
+
+<br><br>
+
+<label>
+
+<input
+type="checkbox"
+required>
+
+I certify that all information provided is accurate and understand that my application will be reviewed before my account is activated.
+
+</label>
+
+<br><br>
+
+<button
+type="submit"
+class="btn-primary">
+
+Submit for Verification
+
+</button>
+
+</form>
+
+<div class="trust-note">
+
+Applications are reviewed within <strong>24–48 hours</strong>.
+
+</div>
+
+<div class="auth-links">
+
+<p>
+
+Already verified?
+
+<a href="counselor-login.html">
+
+Sign In
+
+</a>
+
+</p>
+
+<p>
+
+<a href="index.html">
+
+← Back to Home
+
+</a>
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button
+id="globalPanicBtn"
+class="panic-shield">
+
+🛡️
+
+</button>
+<script>
+
+var panicBtn=document.getElementById("globalPanicBtn");
+
+if(panicBtn){
+
+panicBtn.onclick=function(){
+
+window.location.replace("google.html");
+
+};
+
+}
+
+document.getElementById("counselorForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+var fullName=document.getElementById("fullName").value.trim();
+
+var email=document.getElementById("email").value.trim();
+
+var phone=document.getElementById("phone").value.trim();
+
+var country=document.getElementById("country").value.trim();
+
+var city=document.getElementById("city").value.trim();
+
+var profession=document.getElementById("profession").value.trim();
+
+var qualification=document.getElementById("qualification").value.trim();
+
+var license=document.getElementById("license").value.trim();
+
+var organization=document.getElementById("organization").value.trim();
+
+var experience=document.getElementById("experience").value.trim();
+
+var password=document.getElementById("password").value;
+
+var confirmPassword=document.getElementById("confirmPassword").value;
+
+if(password!==confirmPassword){
+
+alert("Passwords do not match.");
+
+return;
+
+}
+
+var languages=[];
+
+document.querySelectorAll('input[name="language"]:checked').forEach(function(item){
+
+languages.push(item.value);
+
+});
+
+if(languages.length===0){
+
+alert("Please select at least one language.");
+
+return;
+
+}
+
+var specializations=[];
+
+document.querySelectorAll('input[name="specialization"]:checked').forEach(function(item){
+
+specializations.push(item.value);
+
+});
+
+var counselors=JSON.parse(localStorage.getItem("sawa_counselors")||"[]");
+
+var exists=counselors.find(function(c){
+
+return c.email.toLowerCase()===email.toLowerCase();
+
+});
+
+if(exists){
+
+alert("A counselor with this email already exists.");
+
+return;
+
+}
+
+var newCounselor={
+
+name:fullName,
+
+email:email,
+
+phone:phone,
+
+country:country,
+
+city:city,
+
+profession:profession,
+
+qualification:qualification,
+
+license:license,
+
+organization:organization,
+
+experience:experience,
+
+languages:languages,
+
+specializations:specializations,
+
+password:password,
+
+approved:false,
+
+status:"Pending",
+
+registeredOn:new Date().toLocaleDateString(),
+
+id:Date.now()
+
+};
+
+counselors.push(newCounselor);
+
+localStorage.setItem(
+
+"sawa_counselors",
+
+JSON.stringify(counselors)
+
+);
+
+alert(
+"Registration submitted successfully!\n\nYour application has been submitted for administrator review.\n\nYou will be able to log in after your account has been approved."
+);
+
+document.getElementById("counselorForm").reset();
+
+window.location.href="counselor-login.html";
+
+});
+
+</script>
+
+</body>
+
+</html>

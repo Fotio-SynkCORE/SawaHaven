@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Sawa Haven</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="booking-container">
+
+    <!-- Header -->
+
+    <div class="booking-header">
+
+        <div>
+            <h2>📅 Book a Counselling Session</h2>
+            <p>Choose your preferred date and time.</p>
+        </div>
+
+        <button class="btn-secondary" onclick="goBack()">
+            ← Dashboard
+        </button>
+
+    </div>
+
+    <!-- Booking Card -->
+
+    <div class="booking-card">
+
+        <h3>Appointment Details</h3>
+
+        <form id="bookingForm">
+
+            <label>Your Name</label>
+
+            <input
+                type="text"
+                id="userName"
+                readonly
+            >
+
+            <label>Select Counselor</label>
+
+            <select id="counselor">
+
+                <option value="">Choose Counselor</option>
+
+            </select>
+
+            <label>Appointment Date</label>
+
+            <input
+                type="date"
+                id="appointmentDate"
+                required
+            >
+
+            <label>Appointment Time</label>
+
+            <input
+                type="time"
+                id="appointmentTime"
+                required
+            >
+
+            <label>Session Type</label>
+
+            <select id="sessionType">
+
+                <option>Chat Session</option>
+
+                <option>Voice Call</option>
+
+                <option>Video Call</option>
+
+            </select>
+
+            <label>Reason for Appointment</label>
+
+            <textarea
+                id="reason"
+                rows="5"
+                placeholder="Briefly describe why you would like to meet your counselor..."
+                required>
+            </textarea>
+
+            <button
+                type="submit"
+                class="btn-primary">
+
+                Book Appointment
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div
+        id="successMessage"
+        class="success-message"
+        style="display:none;">
+
+        ✅ Your appointment request has been submitted successfully!
+
+    </div>
+
+</div>
+
+<script>
+// Load survivor information when page opens
+
+window.onload = function() {
+  
+  const user = sessionStorage.getItem("sawa_nickname");
+  const role = sessionStorage.getItem("sawa_role");
+  
+  if (!user || role !== "survivor") {
+    alert("Please login first.");
+    window.location.href = "survivor-login.html";
+    return;
+  }
+  
+  document.getElementById("userName").value = user;
+  
+  loadCounselors();
+  
+};
+
+
+// Load all registered counselors
+
+function loadCounselors() {
+  
+  const select = document.getElementById("counselor");
+  
+  const counselors = JSON.parse(localStorage.getItem("sawa_counselors") || "[]");
+  
+  counselors.forEach(function(counselor) {
+    
+    const option = document.createElement("option");
+    
+    option.value = counselor.name;
+    
+    option.textContent = counselor.name;
+    
+    select.appendChild(option);
+    
+  });
+  
+}
+
+
+// Save Appointment
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  
+  e.preventDefault();
+  
+  const appointment = {
+    
+    survivor: document.getElementById("userName").value,
+    
+    counselor: document.getElementById("counselor").value,
+    
+    date: document.getElementById("appointmentDate").value,
+    
+    time: document.getElementById("appointmentTime").value,
+    
+    session: document.getElementById("sessionType").value,
+    
+    reason: document.getElementById("reason").value,
+    
+    status: "Pending"
+    
+  };
+  
+  if (appointment.counselor === "") {
+    
+    alert("Please select a counselor.");
+    
+    return;
+    
+  }
+  
+  let appointments = JSON.parse(localStorage.getItem("sawa_appointments") || "[]");
+  
+  appointments.push(appointment);
+  
+  localStorage.setItem("sawa_appointments", JSON.stringify(appointments));
+  
+  document.getElementById("successMessage").style.display = "block";
+  
+  document.getElementById("bookingForm").reset();
+  
+  document.getElementById("userName").value =
+    sessionStorage.getItem("sawa_nickname");
+  
+});
+
+
+// Back to Dashboard
+
+function goBack() {
+  
+  window.location.href = "dashboard.html";
+  
+}

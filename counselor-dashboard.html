@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Counselor Dashboard | Sawa Haven</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<header class="dashboard-header">
+
+<div class="logo">
+
+<h2>Sawa<span>Haven</span></h2>
+
+<p>Verified Counselor Portal</p>
+
+</div>
+
+<div class="header-right">
+
+<div class="counselor-profile">
+
+<h3 id="counselorNameDisplay"></h3>
+
+<span id="counselorLangsDisplay" class="badge-langs"></span>
+
+</div>
+
+<button id="counselorLogoutBtn" class="btn-secondary">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+<main class="dashboard-main">
+
+<!-- DASHBOARD STATS -->
+
+<section class="dashboard-stats">
+
+<div class="stat-card">
+
+<h3 id="statSurvivors">0</h3>
+
+<p>Assigned Survivors</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="statAppointments">0</h3>
+
+<p>Appointments</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3 id="statMessages">0</h3>
+
+<p>Messages</p>
+
+</div>
+
+<div class="stat-card">
+
+<h3>🟢</h3>
+
+<p>Status: Online</p>
+
+</div>
+
+</section>
+
+<div class="welcome-card">
+
+<h2>👋 Welcome Back</h2>
+
+<p>
+
+Thank you for volunteering your time to support survivors.
+
+Every conversation you have can change someone's life.
+
+Please maintain professionalism, empathy and confidentiality at all times.
+
+</p>
+
+</div>
+
+<div class="counselor-layout">
+
+<!-- SIDEBAR -->
+
+<div class="counselor-sidebar">
+
+<div class="sidebar-section">
+
+<h3>📋 Dashboard</h3>
+
+<div class="nav-tabs">
+
+<button class="nav-tab active" data-tab="survivors">
+
+👥 Survivors
+
+</button>
+
+<button class="nav-tab" data-tab="appointments">
+
+📅 Appointments
+
+</button>
+
+<button class="nav-tab" data-tab="messages">
+
+💬 Messages
+
+</button>
+
+<button class="nav-tab" data-tab="resources">
+
+📚 Resources
+
+</button>
+
+</div>
+
+</div>
+
+<!-- SURVIVORS -->
+
+<div class="sidebar-section" id="survivorsTab">
+
+<h3>
+
+Assigned Survivors
+
+<span id="survivorCount">(0)</span>
+
+</h3>
+
+<p class="sidebar-note">
+
+Only survivors who selected you appear here.
+
+</p>
+
+<div id="survivorList" class="list-container">
+
+<p class="empty-state">
+
+No survivors assigned yet.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- APPOINTMENTS -->
+
+<div class="sidebar-section hidden" id="appointmentsTab">
+
+<h3>
+
+📅 Appointment Requests
+
+</h3>
+
+<p class="sidebar-note">
+
+Appointments booked by survivors.
+
+</p>
+
+<div id="appointmentList" class="list-container">
+
+<p class="empty-state">
+
+No appointments yet.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- MESSAGES -->
+
+<div class="sidebar-section hidden" id="messagesTab">
+
+<h3>
+
+Conversation History
+
+</h3>
+
+<p class="sidebar-note">
+
+Recent survivor conversations.
+
+</p>
+
+<div id="messageList" class="list-container">
+
+<p class="empty-state">
+
+No conversations yet.
+
+</p>
+
+</div>
+
+</div>
+<!-- RESOURCES -->
+
+<div class="sidebar-section hidden" id="resourcesTab">
+
+<h3>
+
+Professional Resources
+
+</h3>
+
+<div class="list-container">
+
+<div class="resource-item">
+
+📘 WHO Psychological First Aid Guide
+
+</div>
+
+<div class="resource-item">
+
+❤️ Trauma-Informed Care
+
+</div>
+
+<div class="resource-item">
+
+⚖️ Cameroon GBV Referral Services
+
+</div>
+
+<div class="resource-item">
+
+📞 Emergency Protection Contacts
+
+</div>
+
+<div class="resource-item">
+
+🧠 Mental Health Self-Care
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN CHAT AREA -->
+
+<div class="counselor-chat-main">
+
+<div class="chat-header" id="chatHeader">
+
+<h3>
+
+Select a Survivor
+
+</h3>
+
+<p>
+
+Choose a survivor from the left panel to begin a secure conversation.
+
+</p>
+
+</div>
+
+<div class="chat-messages" id="chatMessages">
+
+<div class="empty-chat">
+
+<h2>
+
+💙 Ready to Help
+
+</h2>
+
+<p>
+
+Select a survivor to begin a confidential conversation.
+
+</p>
+
+<p class="empty-note">
+
+Every survivor deserves patience,
+respect,
+privacy,
+and compassion.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="chat-input"
+
+id="chatInputArea"
+
+style="display:none;">
+
+<input
+
+type="text"
+
+id="messageInput"
+
+placeholder="Write a supportive response...">
+
+<button
+
+id="sendBtn"
+
+class="btn-primary">
+
+Send
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<button
+
+id="globalPanicBtn"
+
+class="panic-shield"
+
+title="Safe Exit">
+
+🛡️
+
+</button>
+
+<script>
+window.addEventListener("load", function() {
+            
+            const counselorEmail = sessionStorage.getItem("sawa_counselor_email");
+            const counselorName = sessionStorage.getItem("sawa_counselor_name");
+            const counselorLangs = JSON.parse(sessionStorage.getItem("sawa_counselor_languages") || "[]");
+            const role = sessionStorage.getItem("sawa_role");
+            
+            if (!counselorEmail || role !== "counselor") {
+                alert("Please login first.");
+                window.location.href = "counselor-login.html";
+                return;
+            }
+            
+            document.getElementById("counselorNameDisplay").textContent = counselorName;
+            document.getElementById("counselorLangsDisplay").textContent = counselorLangs.join(", ");
+            
+            let currentChatKey = null;
+            let currentSurvivor = null;
+            
+            /* ---------------- TABS ---------------- */
+            
+            const tabs = document.querySelectorAll(".nav-tab");
+            
+            tabs.forEach(function(tab) {
+                
+                tab.addEventListener("click", function() {
+                    
+                    tabs.forEach(function(btn) {
+                        btn.classList.remove("active");
+                    });
+                    
+                    tab.classList.add("active");
+                    
+                    document.getElementById("survivorsTab").classList.add("hidden");
+                    document.getElementById("appointmentsTab").classList.add("hidden");
+                    document.getElementById("messagesTab").classList.add("hidden");
+                    document.getElementById("resourcesTab").classList.add("hidden");
+                    
+                    document.getElementById(tab.dataset.tab + "Tab").classList.remove("hidden");
+                    
+                    if (tab.dataset.tab === "messages") {
+                        loadAllMessages();
+                    }
+                    
+                    if (tab.dataset.tab === "appointments") {
+                        loadAppointments();
+                    }
+                    
+                });
+                
+            });
+            
+            /* ---------------- SURVIVORS ---------------- */
+            
+            function findMySurvivors() {
+                
+                const survivorList = document.getElementById("survivorList");
+                
+                survivorList.innerHTML = "";
+                
+                let survivorCount = 0;
+                let totalMessages = 0;
+                
+                for (let i = 0; i < localStorage.length; i++) {
+                    
+                    const key = localStorage.key(i);
+                    
+                    if (key && key.startsWith("sawa_chat_" + counselorEmail + "_")) {
+                        
+                        const nickname = key.replace("sawa_chat_" + counselorEmail + "_", "");
+                        
+                        const chats = JSON.parse(localStorage.getItem(key) || "[]");
+                        
+                        if (chats.length > 0) {
+                            
+                            survivorCount++;
+                            totalMessages += chats.length;
+                            
+                            const last = chats[chats.length - 1];
+                            
+                            const card = document.createElement("div");
+                            
+                            card.className = "survivor-item";
+                            
+                            card.innerHTML =
+                                "<div class='survivor-name'>" + nickname + "</div>" +
+                                "<div class='survivor-preview'>" + last.text + "</div>" +
+                                "<div class='survivor-meta'>" + chats.length + " Messages</div>";
+                            
+                            card.onclick = function() {
+                                
+                                openChat(key, nickname);
+                                
+                            };
+                            
+                            survivorList.appendChild(card);
+                            
+                        }
+                        
+                    }
+                    
+                }
+                
+                if (survivorCount === 0) {
+                    
+                    survivorList.innerHTML = "<p class='empty-state'>No survivors assigned yet.</p>";
+                    
+                }
+                
+                document.getElementById("survivorCount").textContent = "(" + survivorCount + ")";
+                document.getElementById("statSurvivors").textContent = survivorCount;
+                document.getElementById("statMessages").textContent = totalMessages;
+                
+            }
+            
+            /* ---------------- APPOINTMENTS ---------------- */
+            
+            function loadAppointments() {
+                
+                const appointmentList = document.getElementById("appointmentList");
+                
+                appointmentList.innerHTML = "";
+                
+                const appointments = JSON.parse(localStorage.getItem("sawa_appointments") || "[]");
+                
+                const mine = appointments.filter(function(app) {
+                    
+                    return app.counselorEmail === counselorEmail;
+                    
+                });
+                
+                document.getElementById("statAppointments").textContent = mine.length;
+                
+                if (mine.length === 0) {
+                    
+                    appointmentList.innerHTML = "<p class='empty-state'>No appointments yet.</p>";
+                    
+                    return;
+                    
+                }
+                
+                mine.forEach(function(app) {
+                            
+                            const card = document.createElement("div");
+                            
+                            card.className = "appointment-item";
+                            
+                            card.innerHTML =
+                                
+                                "<strong>" + app.survivorName + "</strong><br>" +
+                                
+                                "📅 " + app.date + "<br>" +
+                                
+                                "🕒 " + app.time + "<br>" +
+                                
+                                "💬 " + app.sessionType + "<br>" +
+                                
+                                "<b>Status:</b> " + (app.status || "Pending") + "<br><br>" +
+                                
+                                "<button class='btn-primary approveBtn'>Approve</button> " +
+                                
+                                "<button class='btn-secondary declineBtn'>Decline</button>";
+                            
+                            appointmentList.appendChild(card);
+                                    card.querySelector(".approveBtn").onclick = function() {
+            
+            app.status = "Approved";
+            
+            localStorage.setItem("sawa_appointments", JSON.stringify(appointments));
+            
+            loadAppointments();
+            
+        };
+        
+        card.querySelector(".declineBtn").onclick = function() {
+        
+        app.status = "Declined";
+        
+        localStorage.setItem("sawa_appointments", JSON.stringify(appointments));
+        
+        loadAppointments();
+        
+        };
+        
+        });
+        
+        }
+        
+        /* ---------------- ALL MESSAGES ---------------- */
+        
+        function loadAllMessages() {
+            
+            const messageList = document.getElementById("messageList");
+            
+            messageList.innerHTML = "";
+            
+            let found = false;
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                
+                const key = localStorage.key(i);
+                
+                if (key && key.startsWith("sawa_chat_" + counselorEmail + "_")) {
+                    
+                    found = true;
+                    
+                    const nickname = key.replace("sawa_chat_" + counselorEmail + "_", "");
+                    
+                    const chats = JSON.parse(localStorage.getItem(key) || "[]");
+                    
+                    const last = chats[chats.length - 1];
+                    
+                    const item = document.createElement("div");
+                    
+                    item.className = "message-item";
+                    
+                    item.innerHTML = "<strong>" + nickname + "</strong><br>" + last.text;
+                    
+                    item.onclick = function() {
+                        
+                        document.querySelector('[data-tab="survivors"]').click();
+                        
+                        openChat(key, nickname);
+                        
+                    };
+                    
+                    messageList.appendChild(item);
+                    
+                }
+                
+            }
+            
+            if (!found) {
+                
+                messageList.innerHTML = "<p class='empty-state'>No conversations yet.</p>";
+                
+            }
+            
+        }
+        
+        /* ---------------- OPEN CHAT ---------------- */
+        
+        function openChat(chatKey, nickname) {
+            
+            currentChatKey = chatKey;
+            
+            currentSurvivor = nickname;
+            
+            document.getElementById("chatHeader").innerHTML =
+                
+                "<h3>💬 " + nickname + "</h3><p>Secure Conversation</p>";
+            
+            document.getElementById("chatInputArea").style.display = "flex";
+            
+            loadMessages(chatKey);
+            
+        }
+        
+        function loadMessages(chatKey) {
+            
+            const chats = JSON.parse(localStorage.getItem(chatKey) || "[]");
+            
+            const box = document.getElementById("chatMessages");
+            
+            box.innerHTML = "";
+            
+            chats.forEach(function(chat) {
+                
+                const div = document.createElement("div");
+                
+                if (chat.from === counselorName) {
+                    
+                    div.className = "msg-counselor";
+                    
+                } else {
+                    
+                    div.className = "msg-user";
+                    
+                }
+                
+                div.innerHTML = "<strong>" + chat.from + "</strong><br>" + chat.text + "<br><small>" + chat.time + "</small>";
+                
+                box.appendChild(div);
+                
+            });
+            
+            box.scrollTop = box.scrollHeight;
+            
+        }
+        
+        /* ---------------- SEND MESSAGE ---------------- */
+        
+        document.getElementById("sendBtn").onclick = function() {
+            
+            if (!currentChatKey) return;
+            
+            const input = document.getElementById("messageInput");
+            
+            const text = input.value.trim();
+            
+            if (text === "") return;
+            
+            const chats = JSON.parse(localStorage.getItem(currentChatKey) || "[]");
+            
+            chats.push({
+                
+                from: counselorName,
+                
+                text: text,
+                
+                time: new Date().toLocaleTimeString([], {
+                    
+                    hour: "2-digit",
+                    
+                    minute: "2-digit"
+                    
+                })
+                
+            });
+            
+            localStorage.setItem(currentChatKey, JSON.stringify(chats));
+            
+            input.value = "";
+            
+            loadMessages(currentChatKey);
+            
+            findMySurvivors();
+            
+        };
+        
+        document.getElementById("messageInput").addEventListener("keypress", function(e) {
+            
+            if (e.key === "Enter") {
+                
+                e.preventDefault();
+                
+                document.getElementById("sendBtn").click();
+                
+            }
+            
+        });
+        
+        /* ---------------- LOGOUT ---------------- */
+        
+        document.getElementById("counselorLogoutBtn").onclick = function() {
+            
+            if (confirm("Logout?")) {
+                
+                sessionStorage.clear();
+                
+                window.location.href = "counselor-login.html";
+                
+            }
+            
+        };
+        
+        /* ---------------- PANIC BUTTON ---------------- */
+        
+        document.getElementById("globalPanicBtn").onclick = function() {
+            
+            window.location.replace("https://www.google.com");
+            
+        };
+        
+        /* ---------------- AUTO REFRESH ---------------- */
+        
+        findMySurvivors();
+        
+        loadAppointments();
+        
+        setInterval(function() {
+        
+        findMySurvivors();
+        
+        if (currentChatKey) {
+            
+            loadMessages(currentChatKey);
+            
+        }
+        
+        }, 2000);
+        
+        });
+        </script>
+        </body>
+        </html>
+        
+        

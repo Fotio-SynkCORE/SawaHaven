@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Survivor Dashboard | Sawa Haven</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<header class="dash-header">
+
+<div>
+
+<h2>
+Welcome back,
+<span id="userName"></span> 👋
+</h2>
+
+<p id="todayDate"></p>
+
+</div>
+
+<button onclick="logout()" class="btn-secondary">
+
+Logout
+
+</button>
+
+</header>
+
+<section class="tip-card">
+
+<h3>🌱 Daily Wellness Tip</h3>
+
+<p id="dailyTip">
+
+Every small step toward healing is progress.
+
+</p>
+
+</section>
+
+<section class="quick-actions">
+
+<div class="action-card" onclick="continueChat()">
+
+<div class="action-icon">💬</div>
+
+<h4>Continue Chat</h4>
+
+<p>Continue your conversation with your counselor.</p>
+
+</div>
+
+<div class="action-card" onclick="bookSession()">
+
+<div class="action-icon">📅</div>
+
+<h4>Book Session</h4>
+
+<p>Schedule your next counselling session.</p>
+
+</div>
+
+<div class="action-card" onclick="openResources()">
+
+<div class="action-icon">📚</div>
+
+<h4>Resources</h4>
+
+<p>Read helpful mental health articles.</p>
+
+</div>
+
+<div class="action-card" onclick="openEmergency()">
+
+<div class="action-icon">🚨</div>
+
+<h4>Emergency Help</h4>
+
+<p>Access emergency support immediately.</p>
+
+</div>
+
+</section>
+
+<section id="counselorSelectSection">
+
+<div class="section-title">
+
+<h3>Choose Your Counselor</h3>
+
+<p>
+
+Available verified counselors speaking
+
+<strong id="userLangDisplay"></strong>
+
+</p>
+
+</div>
+
+<div id="counselorList" class="counselor-grid">
+
+</div>
+
+</section>
+
+<section id="chatContainer" style="display:none;">
+
+<div class="chat-header">
+
+<div>
+
+<h3>
+
+👩‍⚕️
+
+<span id="activeCounselorName"></span>
+
+</h3>
+
+<small>
+
+🔒 Secure confidential conversation
+
+</small>
+
+</div>
+
+<button onclick="changeCounselor()" class="btn-secondary">
+
+Change Counselor
+
+</button>
+
+</div>
+
+<div id="chatMessages" class="chat-box">
+
+</div>
+
+<div class="chat-input">
+
+<input
+type="text"
+id="messageInput"
+placeholder="Type your message here...">
+
+<button
+onclick="sendMessage()"
+class="btn-primary">
+
+Send
+
+</button>
+
+</div>
+
+</section>
+
+<section class="appointment-card">
+
+<h3>📅 Upcoming Appointment</h3>
+
+<p id="appointmentStatus">
+
+No appointment scheduled.
+
+</p>
+
+<button onclick="bookSession()" class="btn-primary">
+
+Schedule Appointment
+
+</button>
+
+</section>
+
+<footer class="dashboard-footer">
+
+<p>
+
+Need immediate help?
+
+</p>
+
+<p>
+
+If you are in immediate danger, contact your local emergency services.
+
+</p>
+
+<small>
+
+Sawa Haven © 2026
+
+</small>
+
+</footer>
+
+</div>
+
+<button
+id="globalPanicBtn"
+class="panic-shield">
+
+🛡️
+
+</button>
+
+<script>
+window.addEventListener("load", function() {
+    
+    const userLang = sessionStorage.getItem("sawa_language");
+    const userName = sessionStorage.getItem("sawa_nickname");
+    const role = sessionStorage.getItem("sawa_role");
+    
+    if (!userName || role !== "survivor") {
+        
+        alert("Please login as a survivor first.");
+        
+        window.location.href = "survivor-login.html";
+        
+        return;
+        
+    }
+    
+    document.getElementById("userName").textContent = userName;
+    
+    document.getElementById("userLangDisplay").textContent = userLang;
+    
+    const options = {
+        
+        weekday: "long",
+        
+        year: "numeric",
+        
+        month: "long",
+        
+        day: "numeric"
+        
+    };
+    
+    document.getElementById("todayDate").textContent =
+        new Date().toLocaleDateString("en-US", options);
+    
+    const tips = [
+        
+        "Take one deep breath before reacting today.",
+        
+        "Healing is a journey, not a race.",
+        
+        "You are stronger than your struggles.",
+        
+        "Talking to someone is a sign of strength.",
+        
+        "Rest is productive too.",
+        
+        "Small progress is still progress.",
+        
+        "Your feelings are valid.",
+        
+        "Take time to care for yourself today."
+        
+    ];
+    
+    document.getElementById("dailyTip").textContent =
+        tips[Math.floor(Math.random() * tips.length)];
+    
+    const selectedCounselor = sessionStorage.getItem("sawa_selected_counselor");
+    const selectedEmail = sessionStorage.getItem("sawa_selected_counselor_email");
+    
+    if (selectedCounselor && selectedEmail) {
+        
+        openChatWithCounselor(selectedCounselor, selectedEmail);
+        
+    } else {
+        
+        loadCounselorList();
+        
+    }
+    
+    setInterval(function() {
+        
+        loadMessages();
+        
+    }, 2000);
+    
+});
+
+function loadCounselorList() {
+    
+    const userLang = sessionStorage.getItem("sawa_language");
+    
+    const counselors = JSON.parse(localStorage.getItem("sawa_counselors") || "[]");
+    
+    const approved = counselors.filter(function(c) {
+        
+        return c.approved === true && c.languages.includes(userLang);
+        
+    });
+    
+    const container = document.getElementById("counselorList");
+    
+    container.innerHTML = "";
+    
+    if (approved.length === 0) {
+        
+        container.innerHTML = "<div class='empty-state'><h3>No Verified Counselors Available</h3><p>Please try again later.</p></div>";
+        
+        return;
+        
+    }
+    
+    approved.forEach(function(c) {
+        
+        const card = document.createElement("div");
+        
+        card.className = "counselor-card";
+        
+        card.innerHTML =
+            
+            "<h3>" + c.name + "</h3>" +
+            
+            "<p><strong>" + c.profession + "</strong></p>" +
+            
+            "<p>" + c.languages.join(", ") + "</p>" +
+            
+            "<p style='color:green;'>🟢 Verified</p>" +
+            
+            "<button class='btn-primary'>Choose Counselor</button>";
+        
+        card.querySelector("button").onclick = function() {
+            
+            selectCounselor(c.name, c.email);
+            
+        };
+        
+        container.appendChild(card);
+        
+    });
+    
+}
+
+function selectCounselor(name, email) {
+    
+    sessionStorage.setItem("sawa_selected_counselor", name);
+    
+    sessionStorage.setItem("sawa_selected_counselor_email", email);
+    
+    openChatWithCounselor(name, email);
+    
+}
+
+function openChatWithCounselor(name, email) {
+    
+    document.getElementById("counselorSelectSection").style.display = "none";
+    
+    document.getElementById("chatContainer").style.display = "block";
+    
+    document.getElementById("activeCounselorName").textContent = name;
+    
+    loadMessages();
+    
+}
+
+function changeCounselor() {
+    
+    if (confirm("Change your counselor?")) {
+        
+        sessionStorage.removeItem("sawa_selected_counselor");
+        
+        sessionStorage.removeItem("sawa_selected_counselor_email");
+        
+        location.reload();
+        
+    }
+    
+}
+function sendMessage(){
+
+const input=document.getElementById("messageInput");
+
+const text=input.value.trim();
+
+if(text==="") return;
+
+const counselorEmail=sessionStorage.getItem("sawa_selected_counselor_email");
+
+const survivorName=sessionStorage.getItem("sawa_nickname");
+
+if(!counselorEmail){
+
+alert("Please choose a counselor first.");
+
+return;
+
+}
+
+const chatKey="sawa_chat_"+counselorEmail+"_"+survivorName;
+
+let chats=JSON.parse(localStorage.getItem(chatKey)||"[]");
+
+chats.push({
+
+from:survivorName,
+
+text:text,
+
+time:new Date().toLocaleTimeString([],{
+
+hour:"2-digit",
+
+minute:"2-digit"
+
+})
+
+});
+
+localStorage.setItem(chatKey,JSON.stringify(chats));
+
+input.value="";
+
+loadMessages();
+
+}
+
+function loadMessages(){
+
+const counselorEmail=sessionStorage.getItem("sawa_selected_counselor_email");
+
+const survivorName=sessionStorage.getItem("sawa_nickname");
+
+if(!counselorEmail) return;
+
+const chatKey="sawa_chat_"+counselorEmail+"_"+survivorName;
+
+const chats=JSON.parse(localStorage.getItem(chatKey)||"[]");
+
+const box=document.getElementById("chatMessages");
+
+box.innerHTML="";
+
+if(chats.length===0){
+
+box.innerHTML="<div class='empty-chat'>👋 Start your confidential conversation.</div>";
+
+return;
+
+}
+
+chats.forEach(function(chat){
+
+const div=document.createElement("div");
+
+if(chat.from===survivorName){
+
+div.className="msg-user";
+
+}else{
+
+div.className="msg-counselor";
+
+}
+
+div.innerHTML=
+
+"<strong>"+chat.from+"</strong><br>"+
+
+chat.text+
+
+"<br><small>"+chat.time+"</small>";
+
+box.appendChild(div);
+
+});
+
+box.scrollTop=box.scrollHeight;
+
+}
+
+function continueChat(){
+
+const counselor=sessionStorage.getItem("sawa_selected_counselor");
+
+if(!counselor){
+
+alert("Please choose a counselor first.");
+
+return;
+
+}
+
+document.getElementById("chatContainer").scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+}
+
+function bookSession(){
+
+window.location.href="book-session.html";
+
+}
+
+function openResources(){
+
+window.location.href="resources.html";
+
+}
+
+function openEmergency(){
+
+window.location.href="emergency.html";
+
+}
+
+function logout(){
+
+if(confirm("Logout?")){
+
+sessionStorage.clear();
+
+window.location.href="index.html";
+
+}
+
+}
+
+document.getElementById("globalPanicBtn").onclick=function(){
+
+window.location.replace("https://www.google.com");
+
+};
+
+document.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+
+sendMessage();
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
